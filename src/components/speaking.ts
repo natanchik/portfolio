@@ -9,6 +9,7 @@ const events = [
   {
     type: 'Talk',
     title: 'Algorithms for Technical Interviews',
+    eventUrl: 'https://wearecommunity.io/events/rs-school-meetup/talks/67164',
     role: 'Speaker',
     description:
       'Practical approaches to interview preparation, with a focus on algorithms, problem solving, and interview readiness.',
@@ -17,6 +18,7 @@ const events = [
   {
     type: 'Community meetup',
     title: 'RS Meetup Kazakhstan',
+    eventUrl: 'https://wearecommunity.io/events/rs-meetup-kz',
     role: 'Speaker & co-organizer',
     description:
       'A community meetup for knowledge sharing, networking, and strengthening developer connections in Kazakhstan.',
@@ -25,6 +27,7 @@ const events = [
   {
     type: 'Open day',
     title: 'RS Open Day Kazakhstan 2025 Q1',
+    eventUrl: 'https://wearecommunity.io/events/rs-open-day-2025q1-kz',
     role: 'Speaker & co-organizer',
     description:
       'Introduced participants to learning opportunities, community initiatives, and career development pathways.',
@@ -33,6 +36,7 @@ const events = [
   {
     type: 'Open day',
     title: 'RS Open Day 2025 Q4',
+    eventUrl: 'https://wearecommunity.io/events/rs-open-day-2025q4',
     role: 'Speaker & co-organizer',
     description:
       'A community event focused on education, collaboration, networking, and engagement in the local developer ecosystem.',
@@ -66,6 +70,22 @@ speaking.append(
             className: 'event-card__impact',
             attributes: { 'aria-label': 'Event reach' },
             children: event.impact.map((stat) => createElement('li', { textContent: stat })),
+          }),
+          createElement('a', {
+            className: 'event-card__link',
+            attributes: {
+              href: event.eventUrl,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              'aria-label': `View event page for ${event.title} (opens in a new tab)`,
+            },
+            children: [
+              document.createTextNode('View event page'),
+              createElement('span', {
+                textContent: '↗',
+                attributes: { 'aria-hidden': 'true' },
+              }),
+            ],
           }),
         ],
       }),

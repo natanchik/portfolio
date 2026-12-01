@@ -57,6 +57,22 @@
   }
 }
 
+.event-card__link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: $accent;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: $ink;
+  }
+}
+
 @media (max-width: 620px) {
   .speaking__grid {
     grid-template-columns: 1fr;
