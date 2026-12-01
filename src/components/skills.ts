@@ -1,8 +1,8 @@
 import { createElement } from './dom';
 
-export const stack = createElement('div', {
-  className: 'stack',
-  attributes: { id: 'skills' },
+export const stack = createElement('section', {
+  className: 'stack section-shell',
+  attributes: { 'aria-labelledby': 'skills' },
 });
 
 const skillNames = ['React', 'Next', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Jest', 'Python', 'Docker', 'AWS'];
@@ -22,8 +22,17 @@ const createSkillCard = (name: string): HTMLDivElement => {
 };
 
 stack.append(
-  createElement('h2', { textContent: 'Skills' }),
-  createElement('h4', { textContent: 'The skills, tools and technologies I am good at:' }),
+  createElement('div', {
+    className: 'section-heading reveal',
+    children: [
+      createElement('p', { className: 'eyebrow', textContent: 'Tools of the trade' }),
+      createElement('h2', { attributes: { id: 'skills' }, textContent: 'My toolkit' }),
+      createElement('p', {
+        className: 'section-intro',
+        textContent: 'Technologies I use to create, test, and ship thoughtful frontend experiences.',
+      }),
+    ],
+  }),
   skillsGrid,
 );
 

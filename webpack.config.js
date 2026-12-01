@@ -21,7 +21,10 @@ module.exports = {
     }),
     new CleanWebpackPlugin(),
     new CopyPlugin({
-      patterns: [{ from: path.join(__dirname, 'src', 'assets'), to: path.join(__dirname, 'dist', 'assets') }],
+      patterns: [
+        { from: path.join(__dirname, 'src', 'assets'), to: path.join(__dirname, 'dist', 'assets') },
+        { from: path.join(__dirname, 'public'), to: path.join(__dirname, 'dist') },
+      ],
     }),
   ],
   devServer: {

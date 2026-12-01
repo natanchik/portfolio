@@ -1,22 +1,41 @@
 @import './base.scss';
 
 .about-me {
-  text-align: center;
+  border-top: 1px solid $line;
+}
 
-  ul {
-    max-width: 75rem;
-    margin: 20px auto 0;
-    padding-left: 2em;
-    text-align: left;
+.about-me .section-heading {
+  max-width: 850px;
+}
+
+.engineering-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.engineering-card {
+  padding: 24px;
+  border: 1px solid $line;
+  border-radius: 14px;
+  background: rgba(255, 254, 250, 0.7);
+
+  h3 {
+    margin: 0 0 10px;
+    font-size: 2rem;
   }
 
-  li {
-    margin-bottom: 0.8em;
-    padding-left: 0.35em;
-    line-height: 1.55;
+  p {
+    margin: 0;
+    color: $muted;
+    font-size: 1.4rem;
+    line-height: 1.7;
   }
+}
 
-  li:last-child {
-    margin-bottom: 0;
+@media (max-width: 760px) {
+  .engineering-grid {
+    grid-template-columns: 1fr;
   }
 }

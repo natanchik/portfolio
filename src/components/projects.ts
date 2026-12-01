@@ -1,19 +1,29 @@
 import { createElement } from './dom';
 
-export const projects = createElement('div', {
-  className: 'projects',
-  attributes: { id: 'projects' },
+export const projects = createElement('section', {
+  className: 'projects section-shell',
+  attributes: { 'aria-labelledby': 'projects' },
 });
 
 const projectsItems = createElement('div', { className: 'projects__items' });
 projects.append(
-  createElement('h2', { textContent: 'My projects' }),
-  createElement('h4', { textContent: 'Some of the noteworthy projects I have built:' }),
+  createElement('div', {
+    className: 'section-heading reveal',
+    children: [
+      createElement('p', { className: 'eyebrow', textContent: 'Selected work' }),
+      createElement('h2', { attributes: { id: 'projects' }, textContent: 'Engineering in action' }),
+      createElement('p', {
+        className: 'section-intro',
+        textContent: 'A few collaborative products and platforms I have helped build and improve.',
+      }),
+    ],
+  }),
   projectsItems,
 );
 
 type Project = {
   title: string;
+  description: string;
   stack: string[];
   image: string;
   demoUrl: string;
@@ -22,7 +32,9 @@ type Project = {
 
 const projectList: Project[] = [
   {
-    title: 'RS School',
+    title: 'The Rolling Scopes School',
+    description:
+      'A learning platform for an international developer education initiative. Contributed to platform improvements, feature development, user experience, testing, and ongoing maintenance.',
     stack: ['React', 'TypeScript', 'FSD', 'Playwright', 'CodeRabbit', 'Jest'],
     image: 'rs-school',
     demoUrl: 'https://rs.school/',
@@ -30,6 +42,8 @@ const projectList: Project[] = [
   },
   {
     title: 'Code Wizards',
+    description:
+      'A team-based web application built collaboratively, with contributions to feature implementation, code reviews, and shared engineering practices.',
     stack: ['Next.js', 'TypeScript', 'Pixel Perfect', 'CSS Modules', 'Yandex.Metrica'],
     image: 'code-wizards',
     demoUrl: 'https://code-wizards-site.vercel.app/',
@@ -37,6 +51,7 @@ const projectList: Project[] = [
   },
   {
     title: 'GraphQl Sandbox',
+    description: 'An interactive GraphQL workspace built with a modern frontend stack and Firebase.',
     stack: ['Next.js', 'Firebase', 'GraphQL', 'shadcn/ui', 'Tailwind'],
     image: 'graphql',
     demoUrl: 'https://graphi-ql-ten.vercel.app/',
@@ -51,7 +66,7 @@ const createProjectLink = (item: Project, label: string, url: string, modifier: 
       href: url,
       target: '_blank',
       rel: 'noopener noreferrer',
-      'aria-label': `View ${item.title} ${label} (opens in a new tab)`,
+      'aria-label': `${label} for ${item.title} (opens in a new tab)`,
     },
     children: [
       document.createTextNode(label),
@@ -63,18 +78,26 @@ const createProjectLink = (item: Project, label: string, url: string, modifier: 
   });
 
 const createProjectCard = (item: Project): HTMLElement => {
-  const image = createElement('div', {
-    className: `projects__img ${item.image}`,
+  const imageUrl = `./assets/${item.image}.webp`;
+  const image = createElement('img', {
+    className: 'projects__img',
     attributes: {
-      role: 'img',
-      'aria-label': `${item.title} preview`,
+      src: imageUrl,
+      alt: `${item.title} website preview`,
+      loading: 'lazy',
+      width: '800',
+      height: '360',
     },
   });
-  image.style.backgroundImage = `url('./assets/${item.image}.webp')`;
+  const visual = createElement('div', {
+    className: 'project__visual',
+    children: [image],
+  });
+  visual.style.backgroundImage = `url('${imageUrl}')`;
 
   const stack = createElement('ul', {
     className: 'project__stack',
-    attributes: { 'aria-label': 'Technology stack' },
+    attributes: { 'aria-label': `${item.title} technology stack` },
     children: item.stack.map((technology) => createElement('li', { textContent: technology })),
   });
 
@@ -88,12 +111,17 @@ const createProjectCard = (item: Project): HTMLElement => {
 
   const content = createElement('div', {
     className: 'project__content',
-    children: [createElement('h3', { textContent: item.title }), stack, actions],
+    children: [
+      createElement('h3', { textContent: item.title }),
+      createElement('p', { className: 'project__description', textContent: item.description }),
+      stack,
+      actions,
+    ],
   });
 
   return createElement('article', {
-    className: 'project__item',
-    children: [image, content],
+    className: 'project__item reveal',
+    children: [visual, content],
   });
 };
 

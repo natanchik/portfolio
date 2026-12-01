@@ -1,7 +1,23 @@
 @import './base.scss';
 
 .footer {
-  padding: 20px;
-  text-align: center;
-  height: fit-content;
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0 26px;
+  border-top: 1px solid $line;
+  color: $muted;
+  font-size: 1.25rem;
+
+  a {
+    color: $ink;
+    font-weight: 650;
+    text-decoration: none;
+
+    &:hover {
+      color: $accent;
+    }
+  }
 }

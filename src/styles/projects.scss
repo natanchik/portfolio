@@ -1,29 +1,14 @@
 @import './base.scss';
 
 .projects {
-  text-align: center;
-
-  a {
-    color: $font;
-    text-decoration: none;
-  }
-
-  > h4 {
-    margin: 10px 0 0;
-  }
-
-  h3 {
-    margin: 0 0 12px;
-    font-size: 2rem;
-  }
+  border-top: 1px solid $line;
 }
 
 .projects__items {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-  gap: 24px;
-  padding-top: 20px;
+  gap: 18px;
 }
 
 .project__item {
@@ -31,112 +16,145 @@
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  padding: 14px;
-  border: 1px solid rgba(43, 102, 132, 0.2);
+  border: 1px solid $line;
   border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 6px 20px rgba(43, 102, 132, 0.1);
-  text-align: left;
+  background: $surface;
+  box-shadow: 0 8px 24px rgba(20, 47, 58, 0.05);
   transition:
     transform 180ms ease,
-    box-shadow 180ms ease,
-    border-color 180ms ease;
+    box-shadow 180ms ease;
 
   &:hover {
     transform: translateY(-4px);
-    border-color: rgba(43, 102, 132, 0.45);
-    box-shadow: 0 12px 26px rgba(43, 102, 132, 0.16);
+    box-shadow: 0 16px 34px rgba(20, 47, 58, 0.11);
+  }
+}
+
+.project__visual {
+  position: relative;
+  display: grid;
+  aspect-ratio: 2.5 / 1;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #e7eeea;
+
+  &::before,
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  &::before {
+    z-index: -1;
+    inset: -14px;
+    background-image: inherit;
+    background-position: center;
+    background-size: cover;
+    filter: blur(18px);
+    opacity: 0.6;
+  }
+
+  &::after {
+    z-index: -1;
+    background: rgba(20, 47, 58, 0.18);
   }
 }
 
 .projects__img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
-  aspect-ratio: 2.4 / 1;
-  flex: 0 0 auto;
-  background-color: $font-contrast;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-radius: 10px;
+  height: 100%;
+  padding: 8px;
+  object-fit: contain;
+  object-position: center;
 }
 
 .project__content {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 16px 4px 4px;
+  padding: 22px;
+
+  h3 {
+    margin: 0 0 10px;
+    font-size: 2.2rem;
+  }
+}
+
+.project__description {
+  margin-bottom: 18px;
+  color: $muted;
+  font-size: 1.4rem;
+  line-height: 1.65;
 }
 
 .project__stack {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin: 0;
+  margin: auto 0 0;
   padding: 0;
   list-style: none;
 
   li {
-    padding: 5px 9px;
+    padding: 5px 8px;
     border-radius: 999px;
-    background: $font-contrast;
-    color: $font;
-    font-size: 1.25rem;
-    line-height: 1.2;
+    background: $accent-light;
+    color: $ink;
+    font-size: 1.1rem;
+    font-weight: 650;
+    line-height: 1.3;
   }
 }
 
 .project__actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: auto;
-  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
 }
 
 .projects .project__link {
-  box-sizing: border-box;
-  display: flex;
-  min-height: 38px;
+  display: inline-flex;
+  min-height: 36px;
   align-items: center;
-  justify-content: center;
   gap: 6px;
-  padding: 6px 8px;
-  border: 1px solid #2b6684;
-  border-radius: 8px;
-  font-size: 1.4rem;
-  font-weight: 600;
-  line-height: 1.2;
+  padding: 7px 10px;
+  border: 1px solid $line;
+  border-radius: 7px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
   transition:
-    background-color 180ms ease,
-    color 180ms ease;
+    background-color 160ms ease,
+    color 160ms ease;
 
-  &:focus-visible {
-    outline: 3px solid rgba(43, 102, 132, 0.35);
-    outline-offset: 3px;
+  &:hover {
+    border-color: $ink;
+    background: $ink;
+    color: white;
   }
 }
 
-.projects .project__link--primary {
-  background: #2b6684;
-  color: $font-contrast;
-
-  &:hover {
-    background: #204f68;
+@media (max-width: 900px) {
+  .projects__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.projects .project__link--secondary {
-  background: #fff;
-
-  &:hover {
-    background: $font-contrast;
+@media (max-width: 560px) {
+  .projects__items {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project__item,
-  .projects .project__link {
+  .project__item {
     transition: none;
   }
 

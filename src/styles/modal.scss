@@ -1,31 +1,41 @@
 @import './base.scss';
 
-.modal {
-  display: none;
+.lightbox {
   position: fixed;
-  top: calc(50vh - 150px);
-  left: calc(50vw - 150px);
-  width: 300px;
-  height: 300px;
-  z-index: 10;
-  background: $bg-color;
-  border: 2px solid $bg-color;
-  text-align: center;
-  font-weight: 400;
+  width: min(92vw, 1040px);
+  max-width: none;
+  max-height: 92vh;
+  padding: 52px 18px 18px;
+  overflow: visible;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: $ink;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
 
-  &.active {
+  &::backdrop {
+    background: rgba(10, 22, 27, 0.82);
+    backdrop-filter: blur(5px);
+  }
+
+  img {
     display: block;
+    max-width: 100%;
+    max-height: calc(92vh - 80px);
+    margin: 0 auto;
+    border-radius: 8px;
+    object-fit: contain;
   }
+}
 
-  & .close-button {
-    position: absolute;
-    top: 0;
-    right: 0;
-    padding-top: 2px;
-    width: 25px;
-    height: 20px;
-    text-align: center;
-    font-size: 32px;
-    cursor: pointer;
-  }
+.lightbox__close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 7px;
+  background: transparent;
+  color: white;
+  font-size: 1.3rem;
+  cursor: pointer;
 }

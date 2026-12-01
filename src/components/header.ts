@@ -3,18 +3,25 @@ import { createElement } from './dom';
 export const header = createElement('header', { className: 'header' });
 
 const wrapper = createElement('div', { className: 'header__wrapper' });
-const logoText = createElement('i', { textContent: 'Coder' });
 const logo = createElement('a', {
   className: 'header__logo',
-  attributes: { href: '#intro' },
-  children: [createElement('b', { children: [logoText] })],
+  attributes: { href: '#intro', 'aria-label': 'Natalia Lebedeva, home' },
+  children: [
+    createElement('span', { textContent: 'NL', attributes: { 'aria-hidden': 'true' } }),
+    createElement('span', { textContent: 'Natalia Lebedeva' }),
+  ],
 });
 
-const menu = createElement('ul', { className: 'header__menu' });
+const menu = createElement('nav', {
+  className: 'header__menu',
+  attributes: { id: 'primary-navigation', 'aria-label': 'Main navigation' },
+});
 const menuItems = [
   ['about', 'About'],
-  ['skills', 'Skills'],
+  ['community-impact', 'Community'],
   ['projects', 'Projects'],
+  ['speaking', 'Speaking'],
+  ['meetups', 'Meetups'],
   ['contacts', 'Contacts'],
 ];
 
@@ -31,9 +38,26 @@ menuItems.forEach(([id, label]) => {
 const menuButton = createElement('button', {
   className: 'header__btn',
   textContent: 'Menu',
+  attributes: { type: 'button', 'aria-expanded': 'false', 'aria-controls': 'primary-navigation' },
 });
 menuButton.addEventListener('click', () => {
-  menu.classList.toggle('active');
+  const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!isExpanded));
+  menu.classList.toggle('active', !isExpanded);
+});
+
+menu.addEventListener('click', (event) => {
+  if ((event.target as HTMLElement).closest('a')) {
+    menu.classList.remove('active');
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    menu.classList.remove('active');
+    menuButton.setAttribute('aria-expanded', 'false');
+  }
 });
 
 header.append(wrapper);
