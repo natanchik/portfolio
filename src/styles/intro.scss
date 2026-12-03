@@ -183,6 +183,12 @@
     justify-self: start;
   }
 
+  .intro__portrait-image {
+    aspect-ratio: 1;
+    object-fit: contain;
+    object-position: center;
+  }
+
   .intro__content h1 {
     max-width: 580px;
     font-size: clamp(5.2rem, 13vw, 8rem);

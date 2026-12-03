@@ -23,7 +23,7 @@ const githubLink = createElement('a', {
 const linkedInLink = createElement('a', {
   textContent: 'LinkedIn',
   attributes: {
-    href: 'https://www.linkedin.com/in/natalia-lebedeva-b0391b293/',
+    href: 'https://www.linkedin.com/in/natalia-lebedeva-lng/',
     target: '_blank',
     rel: 'noopener noreferrer',
   },
