@@ -50,7 +50,7 @@ const projectList: Project[] = [
     githubUrl: 'https://github.com/Team-Code-Wizards/frontend',
   },
   {
-    title: 'GraphQl Sandbox',
+    title: 'GraphQL Sandbox',
     description: 'An interactive GraphQL workspace built with a modern frontend stack and Firebase.',
     stack: ['Next.js', 'Firebase', 'GraphQL', 'shadcn/ui', 'Tailwind'],
     image: 'graphql',
@@ -90,10 +90,12 @@ const createProjectCard = (item: Project): HTMLElement => {
     },
   });
   const visual = createElement('div', {
-    className: 'project__visual',
+    className: item.image === 'rs-school' ? 'project__visual project__visual--brand-backdrop' : 'project__visual',
     children: [image],
   });
-  visual.style.backgroundImage = `url('${imageUrl}')`;
+  if (item.image !== 'rs-school') {
+    visual.style.backgroundImage = `url('${imageUrl}')`;
+  }
 
   const stack = createElement('ul', {
     className: 'project__stack',

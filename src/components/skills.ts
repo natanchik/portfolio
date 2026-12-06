@@ -5,7 +5,7 @@ export const stack = createElement('section', {
   attributes: { 'aria-labelledby': 'skills' },
 });
 
-const skillNames = ['React', 'Next', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Jest', 'Python', 'Docker', 'AWS'];
+const skillNames = ['React', 'Next.js', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Jest', 'Python', 'Docker', 'AWS'];
 const skillsGrid = createElement('div', { className: 'stack__items' });
 
 const createSkillCard = (name: string): HTMLDivElement => {
@@ -13,7 +13,8 @@ const createSkillCard = (name: string): HTMLDivElement => {
     className: 'stack__img',
     attributes: { role: 'img', 'aria-label': `${name} icon` },
   });
-  image.style.backgroundImage = `url('./assets/icons/${name}.svg')`;
+  const iconName = name === 'Next.js' ? 'Next' : name;
+  image.style.backgroundImage = `url('./assets/icons/${iconName}.svg')`;
 
   return createElement('div', {
     className: 'stack__item',

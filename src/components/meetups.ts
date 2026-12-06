@@ -40,34 +40,19 @@ const createPhoto = (photo: MeetupAlbum['photos'][number]): HTMLButtonElement =>
 };
 
 const createAlbum = (album: MeetupAlbum): HTMLElement => {
-  const photoGrid = createElement('div', {
-    className: 'meetup-gallery',
-    attributes: { 'aria-label': `${album.title} photo gallery` },
-  });
-
-  if (album.photos.length > 0) {
-    album.photos.forEach((photo) => photoGrid.append(createPhoto(photo)));
-  } else {
-    photoGrid.append(
-      createElement('div', {
-        className: 'meetup-gallery__placeholder',
-        attributes: { role: 'status' },
-        children: [
-          createElement('span', {
-            className: 'meetup-gallery__icon',
-            textContent: '✳',
-            attributes: { 'aria-hidden': 'true' },
-          }),
-          createElement('p', { textContent: 'Meetup photos will be added here.' }),
-        ],
-      }),
-    );
-  }
+  const photoGrid =
+    album.photos.length > 0
+      ? createElement('div', {
+          className: 'meetup-gallery',
+          attributes: { 'aria-label': `${album.title} photo gallery` },
+          children: album.photos.map(createPhoto),
+        })
+      : undefined;
 
   return createElement('article', {
-    className: 'meetup-album reveal',
+    className: `meetup-album${photoGrid ? '' : ' meetup-album--text-only'} reveal`,
     children: [
-      photoGrid,
+      ...(photoGrid ? [photoGrid] : []),
       createElement('div', {
         className: 'meetup-album__content',
         children: [

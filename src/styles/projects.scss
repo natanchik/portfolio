@@ -1,5 +1,3 @@
-@import './base.scss';
-
 .projects {
   border-top: 1px solid $line;
 }
@@ -33,34 +31,34 @@
 .project__visual {
   position: relative;
   display: grid;
-  aspect-ratio: 2.5 / 1;
+  aspect-ratio: 16 / 9;
   flex: 0 0 auto;
   place-items: center;
   overflow: hidden;
   isolation: isolate;
   background-color: #e7eeea;
 
-  &::before,
-  &::after {
-    position: absolute;
-    inset: 0;
-    content: '';
-  }
-
   &::before {
-    z-index: -1;
+    position: absolute;
+    z-index: 0;
     inset: -14px;
     background-image: inherit;
     background-position: center;
     background-size: cover;
-    filter: blur(18px);
-    opacity: 0.6;
+    filter: blur(20px);
+    opacity: 0.28;
+    -webkit-mask-image: radial-gradient(ellipse 72% 82% at center, transparent 62%, #000 100%);
+    mask-image: radial-gradient(ellipse 72% 82% at center, transparent 62%, #000 100%);
+    content: '';
   }
+}
 
-  &::after {
-    z-index: -1;
-    background: rgba(20, 47, 58, 0.18);
-  }
+.project__visual--brand-backdrop {
+  background-color: #ffdb1f;
+}
+
+.project__visual--brand-backdrop::before {
+  content: none;
 }
 
 .projects__img {
@@ -69,7 +67,6 @@
   display: block;
   width: 100%;
   height: 100%;
-  padding: 8px;
   object-fit: contain;
   object-position: center;
 }

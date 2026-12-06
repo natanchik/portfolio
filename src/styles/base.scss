@@ -5,6 +5,12 @@ $surface: #fffefa;
 $accent: #0b6f63;
 $accent-light: #dcefe8;
 $line: rgba(20, 47, 58, 0.13);
+$system-font-stack:
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  sans-serif;
 
 * {
   box-sizing: border-box;
@@ -13,7 +19,7 @@ $line: rgba(20, 47, 58, 0.13);
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 144px;
-  font-size: 10px;
+  font-size: 62.5%;
 }
 
 body {
@@ -21,7 +27,7 @@ body {
   margin: 0;
   color: $ink;
   font-size: 1.6rem;
-  font-family: 'Segoe UI', Arial, sans-serif;
+  font-family: $system-font-stack;
   line-height: 1.6;
   background: radial-gradient(ellipse at 92% 10%, rgba(19, 136, 120, 0.07), transparent 28%), $paper;
 }
@@ -29,7 +35,7 @@ body {
 body,
 button,
 a {
-  font-family: 'Segoe UI', Arial, sans-serif;
+  font-family: $system-font-stack;
 }
 
 a {
@@ -131,7 +137,7 @@ h2 {
   transform: translateY(0);
 }
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(16px);
   transition:
@@ -139,7 +145,7 @@ h2 {
     transform 450ms ease;
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }

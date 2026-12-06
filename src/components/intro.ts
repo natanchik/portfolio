@@ -9,8 +9,8 @@ portrait.append(
     attributes: {
       src: './assets/foto.webp',
       alt: 'Natalia Lebedeva',
-      width: '420',
-      height: '420',
+      width: '900',
+      height: '773',
       fetchpriority: 'high',
     },
   }),

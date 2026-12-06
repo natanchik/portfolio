@@ -61,4 +61,4 @@ document.addEventListener('keydown', (event) => {
 });
 
 header.append(wrapper);
-wrapper.append(logo, menu, menuButton);
+wrapper.append(logo, menuButton, menu);

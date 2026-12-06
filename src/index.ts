@@ -83,3 +83,5 @@ if ('IntersectionObserver' in window && !reducedMotion) {
     }
   });
 }
+
+document.documentElement.classList.add('js');
