@@ -17,16 +17,17 @@ npm run lint
 npm run build
 ```
 
-The production build is written to `dist/`. The page content is composed from TypeScript components in `src/components/`; meetup album entries and their `photos` arrays are defined in `src/components/meetups.ts`. Empty photo lists render an accessible placeholder until event photos are available.
+The production build is written to `dist/`. The page content is composed from TypeScript components in `src/components/`. Highlight metrics are also present in a `noscript` fallback so they remain available when JavaScript is disabled.
 
 ## Portfolio sections
 
-- About and engineering impact
-- Community impact metrics and roles
+- Frontend engineering hero and highlights
+- Experience
 - Selected projects
 - Speaking and events
-- RS Almaty meetups and photo gallery
-- Community timeline
+- Community impact and Almaty meetups
+- Toolkit
+- Engineering and community milestones
 - Contact details
 
 SEO metadata, Person structured data, `robots.txt`, and `sitemap.xml` are included for the GitHub Pages site.

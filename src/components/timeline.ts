@@ -2,51 +2,39 @@ import { createElement } from './dom';
 
 export const timeline = createElement('section', {
   className: 'timeline section-shell',
-  attributes: { 'aria-labelledby': 'timeline' },
+  attributes: { id: 'milestones', 'aria-labelledby': 'milestones-heading' },
 });
 
 const milestones = [
   {
-    date: 'October 2023',
-    title: 'Started RS Almaty Community Meetups',
-    description:
-      'Started recurring offline meetups for The Rolling Scopes in Almaty. These gatherings became the foundation for a growing local developer community and helped establish a core group of active contributors who later organized larger community initiatives, educational programs, and public events across Kazakhstan.',
+    date: 'Oct 2023',
+    title: 'Started RS Almaty meetups',
+    description: 'Monthly offline meetups that grew into the core of the local RS community.',
   },
   {
-    date: 'November 2023',
+    date: 'Nov 2023',
     title: 'Algorithms for Technical Interviews',
-    description:
-      'Speaker. Reached 150+ live attendees, 2,400+ livestream views, and 11,000+ recording views after publication.',
+    description: '150+ live attendees, 2,400+ livestream views and 11,000+ recording views.',
   },
   {
-    date: 'June 2024',
-    title: 'Joined EPAM Systems',
-    description:
-      'Started working as a Software Engineer on enterprise-scale products, contributing to frontend development, architecture, quality engineering practices, and AI-enabled solutions.',
+    date: 'Feb 2024',
+    title: 'RS School mentor',
+    description: 'Started mentoring and interviewing RS School students.',
   },
   {
-    date: 'Autumn 2024',
+    date: 'Aug 2024',
+    title: 'Hired by EPAM Solutions',
+    description: 'After a summer internship on a real FinTech project.',
+  },
+  {
+    date: 'Oct 2024',
     title: 'Community Coordinator',
-    description:
-      'Became Community Coordinator for The Rolling Scopes in Kazakhstan and Kyrgyzstan, supporting community growth, mentorship programs, educational initiatives, local events, and developer engagement.',
+    description: 'The Rolling Scopes community in Kazakhstan and Kyrgyzstan.',
   },
   {
-    date: 'December 2024',
+    date: 'Dec 2024',
     title: 'RS Meetup Kazakhstan #1',
-    description:
-      'Speaker & co-organizer. The first large-scale Kazakhstan community meetup, organized with a local team formed through recurring community activities since October 2023. Approximately 60 in-person attendees.',
-  },
-  {
-    date: 'January 2025',
-    title: 'RS Open Day 2025',
-    description:
-      'Speaker & co-organizer. A hybrid community event in Almaty with 20+ in-person attendees and 30+ online participants.',
-  },
-  {
-    date: 'November 2025',
-    title: 'RS Open Day 2025 for Everyone',
-    description:
-      'Speaker & co-organizer. A hybrid community event focused on educational opportunities, community engagement, and developer growth, with 20+ in-person attendees and 30+ online participants.',
+    description: 'Speaker and co-organizer, about 60 in-person attendees.',
   },
 ];
 
@@ -56,12 +44,8 @@ timeline.append(
     children: [
       createElement('p', { className: 'eyebrow', textContent: 'A few milestones' }),
       createElement('h2', {
-        attributes: { id: 'timeline' },
+        attributes: { id: 'milestones-heading' },
         textContent: 'Milestones across engineering and community',
-      }),
-      createElement('p', {
-        className: 'section-intro',
-        textContent: 'A dated journey through engineering, community building, speaking, and events.',
       }),
     ],
   }),

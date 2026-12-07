@@ -17,12 +17,11 @@ const menu = createElement('nav', {
   attributes: { id: 'primary-navigation', 'aria-label': 'Main navigation' },
 });
 const menuItems = [
-  ['about', 'About'],
-  ['community-impact', 'Community'],
+  ['experience', 'Experience'],
   ['projects', 'Projects'],
   ['speaking', 'Speaking'],
-  ['meetups', 'Meetups'],
-  ['contacts', 'Contacts'],
+  ['community', 'Community'],
+  ['contacts', 'Contact'],
 ];
 
 menuItems.forEach(([id, label]) => {
@@ -47,10 +46,29 @@ menuButton.addEventListener('click', () => {
 });
 
 menu.addEventListener('click', (event) => {
-  if ((event.target as HTMLElement).closest('a')) {
-    menu.classList.remove('active');
-    menuButton.setAttribute('aria-expanded', 'false');
+  const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+  if (!link) {
+    return;
   }
+
+  const target = document.getElementById(link.hash.slice(1));
+  const heading = target?.querySelector<HTMLElement>('h1, h2');
+  if (heading) {
+    const scrollTarget = target?.querySelector<HTMLElement>('.eyebrow') ?? heading;
+    event.preventDefault();
+    if (window.location.hash !== link.hash) {
+      window.history.pushState(null, '', link.hash);
+    }
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+    scrollTarget.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'start',
+    });
+  }
+
+  menu.classList.remove('active');
+  menuButton.setAttribute('aria-expanded', 'false');
 });
 
 document.addEventListener('keydown', (event) => {

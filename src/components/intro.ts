@@ -1,6 +1,9 @@
 import { createElement } from './dom';
 
-export const intro = createElement('section', { className: 'intro', attributes: { 'aria-labelledby': 'intro' } });
+export const intro = createElement('section', {
+  className: 'intro',
+  attributes: { id: 'intro', 'aria-labelledby': 'intro-heading' },
+});
 
 const portrait = createElement('div', { className: 'intro__portrait' });
 portrait.append(
@@ -18,7 +21,12 @@ portrait.append(
 
 const githubLink = createElement('a', {
   textContent: 'GitHub · natanchik',
-  attributes: { href: 'https://github.com/natanchik', target: '_blank', rel: 'noopener noreferrer' },
+  attributes: {
+    href: 'https://github.com/natanchik',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    'aria-label': 'GitHub · natanchik (opens in a new tab)',
+  },
 });
 const linkedInLink = createElement('a', {
   textContent: 'LinkedIn',
@@ -26,14 +34,15 @@ const linkedInLink = createElement('a', {
     href: 'https://www.linkedin.com/in/natalia-lebedeva-lng/',
     target: '_blank',
     rel: 'noopener noreferrer',
+    'aria-label': 'LinkedIn (opens in a new tab)',
   },
 });
 const introContent = createElement('div', {
   className: 'intro__content',
   children: [
-    createElement('p', { className: 'eyebrow', textContent: 'Software engineer · Community builder' }),
+    createElement('p', { className: 'eyebrow', textContent: 'Frontend software engineer · Community builder' }),
     createElement('h1', {
-      attributes: { id: 'intro' },
+      attributes: { id: 'intro-heading' },
       children: [document.createTextNode('Natalia '), createElement('span', { textContent: 'Lebedeva' })],
     }),
     createElement('p', {
@@ -42,7 +51,7 @@ const introContent = createElement('div', {
     }),
     createElement('ul', {
       className: 'intro__roles',
-      children: ['Software Engineer', 'Community Builder', 'Mentor', 'Speaker'].map((role) =>
+      children: ['Frontend Engineer', 'Accessibility', 'Mentor', 'Speaker', 'Community Coordinator'].map((role) =>
         createElement('li', { textContent: role }),
       ),
     }),
@@ -51,13 +60,13 @@ const introContent = createElement('div', {
       children: [
         createElement('a', {
           className: 'button button--primary',
-          textContent: 'View projects',
+          textContent: 'View my work',
           attributes: { href: '#projects' },
         }),
         createElement('a', {
           className: 'button button--outline',
-          textContent: 'Community impact',
-          attributes: { href: '#community-impact' },
+          textContent: 'Experience',
+          attributes: { href: '#experience' },
         }),
         createElement('a', {
           className: 'button button--text',
@@ -68,7 +77,15 @@ const introContent = createElement('div', {
     }),
     createElement('div', {
       className: 'intro__socials',
-      children: [createElement('span', { textContent: 'Find me on' }), githubLink, linkedInLink],
+      children: [
+        createElement('span', { textContent: 'Find me on' }),
+        githubLink,
+        linkedInLink,
+        createElement('a', {
+          textContent: 'Email',
+          attributes: { href: 'mailto:nataliadaveng@gmail.com' },
+        }),
+      ],
     }),
   ],
 });

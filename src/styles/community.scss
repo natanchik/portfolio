@@ -13,7 +13,7 @@
   }
 
   .section-intro {
-    color: rgba(255, 255, 255, 0.7);
+    color: #d4dedf;
   }
 }
 
@@ -43,7 +43,7 @@
 }
 
 .metric__label {
-  color: rgba(255, 255, 255, 0.66);
+  color: #d4dedf;
   font-size: 1.2rem;
   line-height: 1.4;
 }
@@ -68,9 +68,32 @@
 
   p {
     margin: 0;
-    color: rgba(255, 255, 255, 0.68);
+    color: #d4dedf;
     font-size: 1.3rem;
     line-height: 1.65;
+  }
+}
+
+.community__meetups {
+  max-width: 860px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+
+  .eyebrow {
+    color: #85d7c1;
+  }
+
+  h3 {
+    margin: 0 0 12px;
+    font-size: 2.4rem;
+  }
+
+  > p:last-child {
+    margin: 0;
+    color: #d4dedf;
+    font-size: 1.45rem;
+    line-height: 1.7;
   }
 }
 

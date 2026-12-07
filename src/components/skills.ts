@@ -2,41 +2,66 @@ import { createElement } from './dom';
 
 export const stack = createElement('section', {
   className: 'stack section-shell',
-  attributes: { 'aria-labelledby': 'skills' },
+  attributes: { id: 'toolkit', 'aria-labelledby': 'toolkit-heading' },
 });
 
-const skillNames = ['React', 'Next.js', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Jest', 'Python', 'Docker', 'AWS'];
-const skillsGrid = createElement('div', { className: 'stack__items' });
-
-const createSkillCard = (name: string): HTMLDivElement => {
-  const image = createElement('div', {
-    className: 'stack__img',
-    attributes: { role: 'img', 'aria-label': `${name} icon` },
-  });
-  const iconName = name === 'Next.js' ? 'Next' : name;
-  image.style.backgroundImage = `url('./assets/icons/${iconName}.svg')`;
-
-  return createElement('div', {
-    className: 'stack__item',
-    children: [image, createElement('p', { textContent: name })],
-  });
-};
+const groups = [
+  {
+    title: 'Frontend',
+    items: [
+      'React',
+      'TypeScript',
+      'JavaScript',
+      'Next.js',
+      'Redux Toolkit',
+      'React Query',
+      'Webpack Module Federation',
+      'Vite',
+      'Material UI',
+      'HTML',
+      'CSS / SCSS',
+    ],
+  },
+  {
+    title: 'Testing and accessibility',
+    items: ['Jest', 'Vitest', 'React Testing Library', 'Playwright', 'axe', 'Lighthouse', 'NVDA'],
+  },
+  {
+    title: 'APIs and platform',
+    items: ['REST', 'GraphQL', 'BFF APIs', 'AWS (S3, CloudFront)', 'Firebase'],
+  },
+  { title: 'Tools', items: ['Git', 'GitHub', 'GitHub Copilot', 'Jira', 'Figma'] },
+  { title: 'Studied in courses', items: ['Node.js and Docker (RS School)', 'Python', 'Deep Learning (MIPT)'] },
+];
 
 stack.append(
   createElement('div', {
     className: 'section-heading reveal',
     children: [
       createElement('p', { className: 'eyebrow', textContent: 'Tools of the trade' }),
-      createElement('h2', { attributes: { id: 'skills' }, textContent: 'My toolkit' }),
+      createElement('h2', { attributes: { id: 'toolkit-heading' }, textContent: 'My toolkit' }),
       createElement('p', {
         className: 'section-intro',
-        textContent: 'Technologies I use to create, test, and ship thoughtful frontend experiences.',
+        textContent: 'Technologies and tools I use to build, test and improve frontend products.',
       }),
     ],
   }),
-  skillsGrid,
+  createElement('div', {
+    className: 'stack__groups',
+    children: groups.map((group) =>
+      createElement('div', {
+        className: `stack__group${group.title === 'Frontend' ? ' stack__group--featured' : ''}`,
+        children: [
+          createElement('h3', {
+            attributes: { id: `toolkit-${group.title.toLowerCase().replace(/[^a-z]+/g, '-')}` },
+            textContent: group.title,
+          }),
+          createElement('ul', {
+            className: 'stack__items',
+            children: group.items.map((name) => createElement('li', { textContent: name })),
+          }),
+        ],
+      }),
+    ),
+  }),
 );
-
-skillNames.forEach((name) => {
-  skillsGrid.append(createSkillCard(name));
-});
