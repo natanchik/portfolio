@@ -17,6 +17,7 @@ const menu = createElement('nav', {
   attributes: { id: 'primary-navigation', 'aria-label': 'Main navigation' },
 });
 const menuItems = [
+  ['about', 'About'],
   ['experience', 'Experience'],
   ['projects', 'Projects'],
   ['speaking', 'Speaking'],

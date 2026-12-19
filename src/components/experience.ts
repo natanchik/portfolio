@@ -68,21 +68,6 @@ experience.append(
           'Fixed bugs of varying complexity, wrote and maintained unit tests, and took part in code reviews.',
         ]),
       ]),
-      createEntry('Code Wizards', 'Frontend Developer · Jan 2024 – Jun 2024 · Remote', [
-        createRole(
-          'Frontend Developer',
-          [
-            "At an early-stage web studio startup, built the Services section, order and service description modals, and responsive navbar for the studio's website (Next.js, TypeScript) in a team of about 11 developers; the site went live and backed the launch ad campaign.",
-            '15 merged pull requests and 21 code reviews.',
-          ],
-          { label: 'Project details', href: '#project-code-wizards' },
-        ),
-      ]),
-      createEntry('Prachka.Com', 'Frontend Developer, part-time · Nov 2022 – Jan 2024 · Remote', [
-        createRole('Frontend Developer', [
-          'Developed and maintained internal services and applications for an international laundry network; refactored code for performance and maintainability; reviewed teammates’ code.',
-        ]),
-      ]),
       createEntry('The Rolling Scopes School', 'Community, education and open source', [
         createRole(
           'Community Coordinator, Kazakhstan & Kyrgyzstan · Oct 2024 – Present',
@@ -115,8 +100,20 @@ experience.append(
           ],
         }),
       ]),
-      createEntry('Before software', 'Civil engineering · 10+ years', [
-        createRole('Civil engineer', ['Progressed from estimator to lead engineer and principal specialist.']),
+      createEntry('Code Wizards', 'Frontend Developer · Jan 2024 – Jun 2024 · Remote', [
+        createRole(
+          'Frontend Developer',
+          [
+            "At an early-stage web studio startup, built the Services section, order and service description modals, and responsive navbar for the studio's website (Next.js, TypeScript) in a team of about 11 developers; the site went live and backed the launch ad campaign.",
+            '15 merged pull requests and 21 code reviews.',
+          ],
+          { label: 'Project details', href: '#project-code-wizards' },
+        ),
+      ]),
+      createEntry('Prachka.Com', 'Frontend Developer · Nov 2022 – Jan 2024 · Remote', [
+        createRole('Frontend Developer', [
+          'Developed and maintained internal services and applications for an international laundry network; refactored code for performance and maintainability; reviewed teammates’ code.',
+        ]),
       ]),
     ],
   }),

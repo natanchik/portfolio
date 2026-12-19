@@ -51,7 +51,7 @@ const introContent = createElement('div', {
     }),
     createElement('ul', {
       className: 'intro__roles',
-      children: ['Frontend Engineer', 'Accessibility', 'Mentor', 'Speaker', 'Community Coordinator'].map((role) =>
+      children: ['Software Engineer', 'Community Builder', 'Mentor', 'Speaker'].map((role) =>
         createElement('li', { textContent: role }),
       ),
     }),
@@ -60,7 +60,7 @@ const introContent = createElement('div', {
       children: [
         createElement('a', {
           className: 'button button--primary',
-          textContent: 'View my work',
+          textContent: 'View projects',
           attributes: { href: '#projects' },
         }),
         createElement('a', {

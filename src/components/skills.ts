@@ -31,7 +31,7 @@ const groups = [
     items: ['REST', 'GraphQL', 'BFF APIs', 'AWS (S3, CloudFront)', 'Firebase'],
   },
   { title: 'Tools', items: ['Git', 'GitHub', 'GitHub Copilot', 'Jira', 'Figma'] },
-  { title: 'Studied in courses', items: ['Node.js and Docker (RS School)', 'Python', 'Deep Learning (MIPT)'] },
+  { title: 'Other', items: ['Node.js', 'Docker', 'Python', 'Deep Learning'] },
 ];
 
 stack.append(

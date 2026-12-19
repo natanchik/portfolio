@@ -14,7 +14,7 @@ projects.append(
       createElement('h2', { attributes: { id: 'projects-heading' }, textContent: 'Engineering in action' }),
       createElement('p', {
         className: 'section-intro',
-        textContent: 'Products and team projects I have helped build, with what I did in each of them.',
+        textContent: 'Projects I’ve worked on — and the impact I made on each.',
       }),
     ],
   }),

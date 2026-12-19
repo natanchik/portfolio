@@ -36,6 +36,16 @@ const milestones = [
     title: 'RS Meetup Kazakhstan #1',
     description: 'Speaker and co-organizer, about 60 in-person attendees.',
   },
+  {
+    date: 'Jan 2025',
+    title: 'RS Open Day',
+    description: 'Speaker and co-organizer; welcomed 20+ in-person attendees and 30+ online participants.',
+  },
+  {
+    date: 'Nov 2025',
+    title: 'RS Open Day for Everyone',
+    description: 'Speaker and co-organizer; welcomed 20+ in-person attendees and 30+ online participants.',
+  },
 ];
 
 timeline.append(

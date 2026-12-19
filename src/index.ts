@@ -1,6 +1,7 @@
 import { wrapper } from './components/wrapper';
 import { header } from './components/header';
 import { intro } from './components/intro';
+import { aboutMe } from './components/about-me';
 import { highlightsSection } from './components/highlights';
 import { experience } from './components/experience';
 import { communityImpact } from './components/community-impact';
@@ -14,7 +15,18 @@ import './style.scss';
 
 document.body.append(wrapper);
 const main = document.createElement('main');
-main.append(intro, highlightsSection, experience, projects, speaking, communityImpact, stack, timeline, contacts);
+main.append(
+  intro,
+  aboutMe,
+  highlightsSection,
+  experience,
+  projects,
+  speaking,
+  communityImpact,
+  stack,
+  timeline,
+  contacts,
+);
 wrapper.append(header, main, footer);
 
 const revealElements = document.querySelectorAll<HTMLElement>('.reveal');
