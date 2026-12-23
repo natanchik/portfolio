@@ -33,12 +33,12 @@ const milestones = [
   },
   {
     date: 'Dec 2024',
-    title: 'RS Meetup Kazakhstan #1',
+    title: 'RS Meetup Kazakhstan',
     description: 'Speaker and co-organizer, about 60 in-person attendees.',
   },
   {
     date: 'Jan 2025',
-    title: 'RS Open Day',
+    title: 'RS Open Day 2025',
     description: 'Speaker and co-organizer; welcomed 20+ in-person attendees and 30+ online participants.',
   },
   {

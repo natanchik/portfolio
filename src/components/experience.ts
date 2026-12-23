@@ -46,7 +46,7 @@ experience.append(
   createElement('div', {
     className: 'experience__list',
     children: [
-      createEntry('EPAM Solutions LLP', 'Remote, Kazakhstan', [
+      createEntry('EPAM Solutions LLP', 'Hybrid, Kazakhstan', [
         createRole(
           'Engineer · Jul 2025 – Present',
           [
@@ -80,7 +80,7 @@ experience.append(
         createElement('div', {
           className: 'experience__role',
           children: [
-            createElement('h4', { textContent: 'Student · 2023' }),
+            createElement('h4', { textContent: 'Student · 2023 – 2024' }),
             createElement('p', {
               className: 'experience__copy',
               children: [
@@ -109,11 +109,6 @@ experience.append(
           ],
           { label: 'Project details', href: '#project-code-wizards' },
         ),
-      ]),
-      createEntry('Prachka.Com', 'Frontend Developer · Nov 2022 – Jan 2024 · Remote', [
-        createRole('Frontend Developer', [
-          'Developed and maintained internal services and applications for an international laundry network; refactored code for performance and maintainability; reviewed teammates’ code.',
-        ]),
       ]),
     ],
   }),
