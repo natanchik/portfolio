@@ -57,7 +57,7 @@ const projectList: Project[] = [
       'Lighthouse SEO score of 99/100 as a team effort; my part: WebP images, semantic tags and accessible markup.',
       'Now adding an Events section that loads upcoming events from a CDN.',
     ],
-    stack: ['React', 'TypeScript', 'SCSS', 'Next.js', 'Feature-Sliced Design', 'Playwright', 'CodeRabbit', 'Jest'],
+    stack: ['React', 'TypeScript', 'SCSS', 'Next.js', 'Feature-Sliced Design', 'Playwright', 'CodeRabbit'],
     image: 'rs-school',
     imageAlt: 'RS School website home page',
     imageWidth: '998',
