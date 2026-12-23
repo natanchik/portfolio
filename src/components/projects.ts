@@ -27,6 +27,7 @@ type Project = {
   title: string;
   subtitle: string;
   description: string;
+  teamContribution?: string[];
   contribution: string[];
   stack: string[];
   image?: string;
@@ -40,18 +41,21 @@ const projectList: Project[] = [
   {
     id: 'project-rs-school',
     title: 'RS School website',
-    subtitle: 'Open source · live production website, 50+ volunteer contributors · Apr 2024 – Present',
+    subtitle: 'Core team member · one of the top 5 of 50+ volunteer contributors · Apr 2024 – Present',
     description:
-      'The official website of RS School, a free community-run online school for developers that has been running since 2013. This is where future students find courses and start dates and sign up, and where developers learn how to become mentors. More than 500 volunteer mentors teach at the school, and over 1,500 people have completed its six-month program.',
+      'The official website of RS School, a free community-run school for developers since 2013. Future students find courses here and sign up; developers learn how to become mentors.',
+    teamContribution: [
+      'Made architecture and tooling decisions together: Feature-Sliced Design, the move to Next.js, CodeRabbit reviews and Playwright end-to-end tests.',
+      'Merged the community and school sites into one site with clear navigation.',
+      'Took part in UX discussions and helped new contributors get started.',
+    ],
     contribution: [
-      'Core team member: we made architecture and tooling decisions together (Feature-Sliced Design, the move to Next.js, CodeRabbit reviews, Playwright end-to-end tests) and discussed UX; I helped new contributors understand how the project is built and how we work.',
-      'One site instead of two: the community site rollingscopes.com and the school site rs.school had confusing navigation, and the school had become the main focus, so we merged them into one site. My part: the reworked school menu (courses in recommended learning order, adaptive layout), the redirect from the old domain, page titles and cleaner URLs.',
-      'Built a reusable link component with design-system-style options (size, style, shape, icon) and moved the buttons and links of the whole site onto it (67 files).',
-      'Made course status labels (available, upcoming, planned) update automatically from start dates, with unit tests; keep course dates, registration links and mentor information up to date.',
-      'Made the photo slider accessible (alt text, list markup, ARIA roles) and added autoplay, swipe, keyboard navigation and an infinite loop.',
-      'Lighthouse SEO score of 99/100 as a team effort; my part: moved all images to WebP, removed an unused font, and improved semantic tags and accessible markup.',
-      'Now adding an Events section that loads upcoming events from a CDN (open pull request).',
-      'One of the top 5 of 50+ contributors by commits; 15 merged pull requests.',
+      'Built a reusable link component with design-system-style options, used across the site.',
+      'Built course status labels that update automatically from start dates, with unit tests.',
+      'Reworked the school menu, added a redirect from the old domain, and improved page titles and URLs.',
+      'Built an accessible, keyboard-friendly photo slider.',
+      'Lighthouse SEO score of 99/100 as a team effort; my part: WebP images, semantic tags and accessible markup.',
+      'Now adding an Events section that loads upcoming events from a CDN.',
     ],
     stack: ['React', 'TypeScript', 'SCSS', 'Next.js', 'Feature-Sliced Design', 'Playwright', 'CodeRabbit', 'Jest'],
     image: 'rs-school',
@@ -68,14 +72,11 @@ const projectList: Project[] = [
     title: 'Code Wizards',
     subtitle: 'Web studio website · early-stage startup, team of about 11 developers · Jan – Jun 2024',
     description:
-      'A marketing website for a web studio startup where clients could order landing pages, corporate sites and online stores; it went live on the studio’s domain and backed the launch ad campaign.',
+      'The marketing website of an early-stage web studio startup, where clients ordered landing pages, corporate sites and online stores. Built by a team of about 11 developers; it went live on the studio’s domain and backed the launch ad campaign.',
     contribution: [
-      'Built the Services section with service cards, prices, order and service description modals.',
-      'Built a responsive navbar with a mobile side menu and burger menu logic.',
-      'Added success and error notifications shared across the app through React context.',
-      'Created pixel-perfect responsive layouts for 1440, 1280, 834 and 390 px; fixed cross-browser issues.',
-      'Added stricter phone and name validation in all lead forms and accessible labels for icon-only buttons.',
-      '15 merged pull requests and 21 code reviews.',
+      'Built the service catalog and the ordering flow: service cards with prices, order and service description modals, and success and error notifications across the app.',
+      'Built the responsive navigation with a mobile menu and delivered pixel-perfect layouts for four breakpoints.',
+      'Tightened lead-form validation, added accessible labels to icon-only buttons and took part in code review.',
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'SCSS Modules', 'React Hook Form', 'Yup'],
     image: 'code-wizards',
@@ -96,13 +97,11 @@ const projectList: Project[] = [
     title: 'eCommerce Application',
     subtitle: 'RS School team project, 3 developers · Aug – Sep 2023',
     description:
-      'An online toy store built on the commercetools platform: registration and login, catalog with filters and sorting, product pages, user profile and shopping cart.',
+      'An online toy store on the commercetools platform, built by a team of three as the final project of the RS School course.',
     contribution: [
-      'Set up the toolchain: Webpack development and production builds, TypeScript, ESLint, Prettier, Husky, Jest and the deploy script.',
-      'Implemented login and registration with client-side validation, including country-specific postal codes and shipping and billing addresses.',
-      'Built user profile features for editing personal data, email and password; adding, editing, deleting and setting default addresses through the commercetools Customer API.',
-      'Built shopping cart features: quantities, removal, clearing, promo codes, discounted totals and a live item counter in the header.',
-      'Wrote 17 of the project’s 32 unit test files; reviewed 21 of teammates’ 24 pull requests.',
+      'Set up the project toolchain: build, linting, tests and deploy.',
+      'Built sign-in and registration with validation, the user profile and the shopping cart with promo codes.',
+      'Wrote about half of the unit tests and reviewed most of my teammates’ pull requests.',
     ],
     stack: ['TypeScript', 'Webpack', 'SCSS', 'Jest', 'REST API', 'commercetools'],
     image: 'e-comm',
@@ -116,13 +115,11 @@ const projectList: Project[] = [
     title: 'GraphQL Sandbox',
     subtitle: 'RS School team project, 3 developers · Dec 2023 – Jan 2024',
     description:
-      'A browser-based GraphQL IDE for the Rick and Morty API with a query editor, schema documentation, variables, headers and a JSON response view.',
+      'A browser-based GraphQL IDE for the Rick and Morty API, built by a team of three during the RS School React course.',
     contribution: [
-      'Implemented Firebase email and password authentication with sign-in and registration forms validated with React Hook Form and Zod.',
-      'Added English and Russian localization across the app, with the language choice saved between visits.',
-      'Built a GraphQL query formatter with bracket-balance checking.',
-      'Wrote tests for authentication, localization and query formatting (Jest, React Testing Library).',
-      '6 merged pull requests.',
+      'Built Firebase authentication with sign-in and registration forms (shadcn/ui, Zod validation).',
+      'Added English and Russian localization and a GraphQL query formatter.',
+      'Covered these flows with tests (Jest, React Testing Library).',
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'GraphQL', 'Firebase', 'Zod', 'Jest'],
     image: 'graphql',
@@ -282,6 +279,15 @@ projectList.forEach((project) => {
           createElement('h3', { textContent: project.title }),
           createElement('p', { className: 'project__subtitle', textContent: project.subtitle }),
           createElement('p', { className: 'project__description', textContent: project.description }),
+          ...(project.teamContribution
+            ? [
+                createElement('h4', { className: 'project__contribution-title', textContent: 'Team' }),
+                createElement('ul', {
+                  className: 'project__contribution',
+                  children: project.teamContribution.map((item) => createElement('li', { textContent: item })),
+                }),
+              ]
+            : []),
           createElement('h4', { className: 'project__contribution-title', textContent: 'My contribution' }),
           createElement('ul', {
             className: 'project__contribution',

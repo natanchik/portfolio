@@ -10,9 +10,11 @@ const createRole = (title: string, details: string[], link?: { label: string; hr
     className: 'experience__role',
     children: [
       createElement('h4', { textContent: title }),
-      createElement('ul', {
-        children: details.map((detail) => createElement('li', { textContent: detail })),
-      }),
+      details.length === 1
+        ? createElement('p', { className: 'experience__copy', textContent: details[0] })
+        : createElement('ul', {
+            children: details.map((detail) => createElement('li', { textContent: detail })),
+          }),
       ...(link
         ? [
             createElement('a', {
@@ -105,7 +107,6 @@ experience.append(
           'Frontend Developer',
           [
             "At an early-stage web studio startup, built the Services section, order and service description modals, and responsive navbar for the studio's website (Next.js, TypeScript) in a team of about 11 developers; the site went live and backed the launch ad campaign.",
-            '15 merged pull requests and 21 code reviews.',
           ],
           { label: 'Project details', href: '#project-code-wizards' },
         ),
