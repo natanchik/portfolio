@@ -48,7 +48,7 @@ experience.append(
   createElement('div', {
     className: 'experience__list',
     children: [
-      createEntry('EPAM Solutions LLP', 'Hybrid, Kazakhstan', [
+      createEntry('EPAM Solutions LLP', 'Almaty, Kazakhstan · Hybrid', [
         createRole(
           'Engineer · Jul 2025 – Present',
           [
@@ -106,7 +106,7 @@ experience.append(
         createRole(
           'Frontend Developer',
           [
-            "At an early-stage web studio startup, built the Services section, order and service description modals, and responsive navbar for the studio's website (Next.js, TypeScript) in a team of about 11 developers; the site went live and backed the launch ad campaign.",
+            "Built the service catalog with the ordering flow and the responsive navigation for the studio's marketing website (Next.js, React, TypeScript) in a team of about 11 developers; tightened lead-form validation and took part in code review. The site went live on the studio's domain and backed the launch ad campaign.",
           ],
           { label: 'Project details', href: '#project-code-wizards' },
         ),
